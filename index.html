@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --pink: #ff0080; --gold: #ffd700; --dark: #0f0c29;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background: var(--dark); color: white; overflow-x: hidden; }
+        
+        /* Background Animation */
+        .bg { position: fixed; inset: 0; z-index: -1; background: linear-gradient(45deg, #0f0c29, #302b63); }
+        
+        /* Navigation */
+        nav { position: fixed; top: 0; width: 100%; padding: 20px; z-index: 1000; background: rgba(0,0,0,0.5); backdrop-filter: blur(10px); display: flex; justify-content: space-around; }
+        nav a { color: white; text-decoration: none; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; }
+
+        /* Hero Section */
+        .hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
+        .profile-img { width: 200px; height: 200px; border-radius: 50%; border: 5px solid var(--gold); box-shadow: 0 0 30px var(--pink); object-fit: cover; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 4rem; color: var(--gold); text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+
+        /* Sections */
+        section { padding: 100px 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
+        .card { background: var(--glass); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); }
+
+        /* Gallery */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px; }
+        .grid img { width: 100%; border-radius: 15px; transition: 0.3s; cursor: pointer; }
+        .grid img:hover { transform: scale(1.05); }
+
+        /* Gift Box */
+        .gift-container { cursor: pointer; display: inline-block; margin-top: 20px; }
+        .gift-box { font-size: 80px; transition: 0.5s; }
+        .gift-box:hover { transform: scale(1.2) rotate(10deg); }
+        #surprise { display: none; margin-top: 20px; font-size: 1.5rem; color: var(--gold); font-weight: bold; }
+
+        /* Buttons */
+        .btn { background: var(--pink); color: white; border: none; padding: 15px 30px; border-radius: 50px; cursor: pointer; font-weight: bold; margin-top: 20px; }
+
+        /* Music Toggle */
+        .music-btn { position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px; border-radius: 50%; background: var(--gold); border: none; cursor: pointer; z-index: 1000; }
+    </style>
+</head>
+<body>
+
+    <div class="bg"></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">Story</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#gift">Gift</a>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <!-- PUT YOUR IMAGE URL BELOW -->
+        <img src="your-image-link.jpg" alt="Birthday Girl" class="profile-img" onerror="this.src='https://via.placeholder.com/200?text=Birthday+Girl'">
+        <h1 id="bdayName">Happy Birthday!</h1>
+        <p id="typing" style="font-size: 1.2rem; min-height: 1.5em;"></p>
+        <button class="btn" onclick="celebrate()">Celebrate Now! 🎉</button>
+    </section>
+
+    <!-- Story/About -->
+    <section id="about">
+        <div class="card">
+            <h2 style="font-family: 'Dancing Script'; font-size: 2.5rem; color: var(--gold);">Our Story</h2>
+            <p style="margin-top: 20px; line-height: 1.8;"> ❤️
+
+We may not have met in person yet, but somehow our hearts already found a connection.
+What started with simple chats slowly turned into long calls, endless conversations, late-night talks, and moments that made us smile for no reason.
+
+Day by day, you became my favorite notification, my comfort person, and the part of my day I wait for the most.
+Even from a distance, you made everything feel closer, warmer, and happier.
+
+Maybe this is how beautiful stories begin — not with perfect timing, but with genuine feelings, understanding, and two souls slowly becoming important to each other.
+
+And on your special day, I just want to say…
+
+Happy Birthday to the girl who already means so much to me. 🎂✨
+I hope your smile always stays bright, your heart stays happy, and every dream you have comes true.
+
+Maybe we are still at the beginning of our story, but honestly… it already feels special. ❤️
+</p>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+        <h2 style="margin-bottom: 30px;">Captured Moments</h2>
+        <div class="grid">
+            <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=500" alt="Moment 1">
+            <img src="https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=500" alt="Moment 2">
+            <img src="https://images.unsplash.com/photo-1530103043960-ef38714abb15?w=500" alt="Moment 3">
+        </div>
+    </section>
+
+    <!-- Gift Section -->
+    <section id="gift">
+        <div class="card">
+            <h2>A Special Gift for You</h2>
+            <div class="gift-container" onclick="openGift()">
+                <div class="gift-box" id="boxIcon">🎁</div>
+                <p>Click to open!</p>
+            </div>
+            <div id="surprise">
+                ✨ You deserve all the happiness in the world! ✨<br>
+                🎂 Let's cut the cake! 🥂
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 40px; text-align: center; opacity: 0.7;">
+        <p>Made with ❤️ for <span class="nameText">Somnath</span></p>
+    </footer>
+
+    <button class="music-btn" onclick="toggleMusic()"><i class="fas fa-music"></i></button>
+    <audio id="bgMusic" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+    <script>
+        // --- 1. SET NAME ---
+        const birthdayName = "Gaytri"; // Change this to her name
+        document.getElementById('bdayName').innerText = `Happy Birthday, ${birthdayName}!`;
+        document.querySelectorAll('.nameText').forEach(el => el.innerText = birthdayName);
+
+        // --- 2. TYPING EFFECT ---
+        const text = "Wishing you a day filled with love, laughter, and endless joy...";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typing").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        window.onload = () => {
+            typeWriter();
+            celebrate(); // Auto-fire confetti on load
+        };
+
+        // --- 3. CONFETTI ACTION ---
+        function celebrate() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff0080', '#ffd700', '#ffffff']
+            });
+        }
+
+        // --- 4. GIFT ACTION ---
+        function openGift() {
+            const box = document.getElementById('boxIcon');
+            const msg = document.getElementById('surprise');
+            box.innerHTML = "🔓";
+            box.style.transform = "scale(1.5)";
+            setTimeout(() => {
+                box.innerHTML = "💖";
+                msg.style.display = "block";
+                celebrate();
+            }, 500);
+        }
+
+        // --- 5. MUSIC ACTION ---
+        const music = document.getElementById('bgMusic');
+        function toggleMusic() {
+            return music.paused ? music.play() : music.pause();
+        }
+    </script>
+</body>
+</html>
